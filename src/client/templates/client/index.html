@@ -1,0 +1,98 @@
+<!-- Panneau Bootstrap contenant la liste des clients -->
+<div class="panel panel-primary">
+
+    <!-- En-tête du panneau -->
+    <div class="panel-heading">
+
+        <!-- Titre du tableau -->
+        <h3 class="text-center">Liste des clients</h3>
+
+    </div>
+
+    <!-- Corps du panneau -->
+    <div class="panel-body">
+
+        <!-- Tableau affichant les informations des clients -->
+        <table class="table table-bordered table-hover">
+
+            <!-- En-tête du tableau -->
+            <thead>
+
+                <tr>
+
+                    <!-- Colonnes du tableau -->
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Prénoms</th>
+                    <th>Téléphone</th>
+                    <th>Email</th>
+                    <th>Sexe</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <!-- Corps du tableau -->
+            <tbody>
+
+            <!-- Parcourt tous les clients enregistrés dans la base de données -->
+            {% for client in clients %}
+
+                <tr>
+
+                    <!-- Affichage des informations du client -->
+                    <td>{{ client.id }}</td>
+                    <td>{{ client.nom }}</td>
+                    <td>{{ client.prenoms }}</td>
+                    <td>{{ client.telephone }}</td>
+                    <td>{{ client.email }}</td>
+
+                    <!-- Affiche la valeur lisible du champ sexe
+                         (Masculin ou Féminin au lieu de M ou F) -->
+                    <td>{{ client.get_sexe_display }}</td>
+
+                    <!-- Colonne contenant les boutons d'action -->
+                    <td>
+
+                        <!-- Bouton permettant de modifier un client -->
+                        <a href="{% url 'modifier_client' client.id %}"
+                           class="btn btn-primary btn-sm">
+                            Modifier
+                        </a>
+
+                        <!-- Bouton permettant de supprimer un client -->
+                        <a href="{% url 'supprimer_client' client.id %}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Voulez-vous supprimer ce client ?')">
+
+                            Supprimer
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            <!-- Si aucun client n'est enregistré -->
+            {% empty %}
+
+                <tr>
+
+                    <!-- Message affiché lorsque la table est vide -->
+                    <td colspan="7" class="text-center">
+                        Aucun client enregistré.
+                    </td>
+
+                </tr>
+
+            <!-- Fin de la boucle -->
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

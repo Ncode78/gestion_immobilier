@@ -1,0 +1,41 @@
+<!-- Panneau Bootstrap contenant le formulaire -->
+<div class="panel panel-success">
+
+    <!-- En-tête du panneau -->
+    <div class="panel-heading">
+        <h4>Modifier un client</h4>
+    </div>
+
+    <!-- Corps du panneau -->
+    <div class="panel-body">
+
+        <!-- Vérifie si le formulaire contient des erreurs -->
+        {% if form.errors %}
+
+            <!-- Affiche les messages d'erreur -->
+            <div class="alert alert-danger">
+                {{ form.errors }}
+            </div>
+
+        {% endif %}
+
+        <!-- Début du formulaire -->
+        <form method="POST">
+
+            <!-- Jeton de sécurité obligatoire contre les attaques CSRF -->
+            {% csrf_token %}
+
+            <!-- Affiche automatiquement tous les champs du formulaire -->
+            {{ form.as_p }}
+
+            <!-- Bouton permettant d'enregistrer les modifications -->
+            <button type="submit" class="btn btn-success">
+                Modifier
+            </button>
+
+        </form>
+        <!-- Fin du formulaire -->
+
+    </div>
+
+</div>

@@ -1,0 +1,44 @@
+<!-- Panneau Bootstrap contenant le formulaire d'ajout d'un client -->
+<div class="panel panel-success">
+
+    <!-- En-tête du panneau -->
+    <div class="panel-heading">
+
+        <!-- Titre du formulaire -->
+        <h4>Ajouter un client</h4>
+
+    </div>
+
+    <!-- Corps du panneau -->
+    <div class="panel-body">
+
+        <!-- Vérifie si le formulaire contient des erreurs de validation -->
+        {% if form.errors %}
+
+            <!-- Affiche les messages d'erreur -->
+            <div class="alert alert-danger">
+                {{ form.errors }}
+            </div>
+
+        {% endif %}
+
+        <!-- Début du formulaire -->
+        <form method="POST">
+
+            <!-- Jeton de sécurité obligatoire contre les attaques CSRF -->
+            {% csrf_token %}
+
+            <!-- Affiche automatiquement tous les champs du formulaire -->
+            {{ form.as_p }}
+
+            <!-- Bouton permettant d'enregistrer un nouveau client -->
+            <button type="submit" class="btn btn-success">
+                Enregistrer
+            </button>
+
+        </form>
+        <!-- Fin du formulaire -->
+
+    </div>
+
+</div>

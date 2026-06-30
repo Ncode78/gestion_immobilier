@@ -1,0 +1,43 @@
+{% extends "client/base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card border-danger">
+
+        <div class="card-header bg-danger text-white">
+            <h4>Confirmation de suppression</h4>
+        </div>
+
+        <div class="card-body">
+
+            <p>Voulez-vous vraiment supprimer ce client ?</p>
+
+            <ul>
+                <li><strong>Nom :</strong> {{ client.nom }}</li>
+                <li><strong>Prénoms :</strong> {{ client.prenoms }}</li>
+                <li><strong>Téléphone :</strong> {{ client.telephone }}</li>
+                <li><strong>Email :</strong> {{ client.email }}</li>
+                <li><strong>Sexe :</strong> {{ client.sexe }}</li>
+            </ul>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <a href="{% url 'index' %}" class="btn btn-secondary">
+                    Annuler
+                </a>
+
+                <button type="submit" class="btn btn-danger">
+                    Oui, supprimer
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

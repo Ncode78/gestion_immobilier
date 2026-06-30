@@ -1,0 +1,29 @@
+{% extends "client/base.html" %}
+<!-- Hérite de la structure principale définie dans base.html -->
+
+{% block content %}
+<!-- Début du bloc de contenu qui sera inséré dans base.html -->
+
+<div class="row">
+    <!-- Création d'une ligne Bootstrap -->
+
+    <div class="col-md-9">
+        <!-- Elle affiche la liste des clients -->
+
+        {% include "client/index.html" %}
+        <!-- Inclusion du fichier qui contient le tableau des clients -->
+
+    </div>
+
+    <div class="col-md-3">
+        <!--Elle affiche le formulaire d'ajout ou de modification -->
+
+        {% include "client/formulaire.html" %}
+        <!-- Inclusion du formulaire -->
+
+    </div>
+
+</div>
+
+{% endblock %}
+<!-- Fin du bloc de contenu -->
